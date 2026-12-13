@@ -7,6 +7,7 @@ import "@openzeppelin/contracts/token/ERC1155/extensions/ERC1155Supply.sol";
 import "hardhat/console.sol";
 
 contract GhamCompetition is ERC1155, ERC1155Supply, Ownable {
+
     uint64 public MAX_TEAMS;
     uint256 public mintStartTime;
     uint256 public mintEndTime;
@@ -21,9 +22,10 @@ contract GhamCompetition is ERC1155, ERC1155Supply, Ownable {
         uint256 _mintStartTime,
         uint256 _mintEndTime,
         uint64 _maxTeams,
-        address initialOwner
+        address initialOwner,
+        string memory _baseURI
     )
-        ERC1155("https://bettingham.ch/games/competitions/1/{id}")
+        ERC1155(_baseURI)
         Ownable(initialOwner)
     {   
         require(_mintStartTime < _mintEndTime);

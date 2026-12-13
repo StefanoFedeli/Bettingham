@@ -38,7 +38,8 @@ contract GhamPlatform is Initializable, OwnableUpgradeable, UUPSUpgradeable {
     function createCompetition(
         uint256 mintStartTime,
         uint256 mintEndTime,
-        uint64 teams
+        uint64 teams,
+        string memory baseURI
     ) external onlyOwner returns (address) {
         // Increment competition counter to generate unique competition IDs
         competitionCounter++;
@@ -49,7 +50,8 @@ contract GhamPlatform is Initializable, OwnableUpgradeable, UUPSUpgradeable {
             mintStartTime,
             mintEndTime,
             teams,
-            address(this)
+            address(this),
+            baseURI
         );
 
         // Store the competition contract in the platform
